@@ -1,45 +1,37 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        bg: 'rgb(var(--bg) / <alpha-value>)',
-        surface: 'rgb(var(--surface) / <alpha-value>)',
-        elevated: 'rgb(var(--elevated) / <alpha-value>)',
-        line: 'rgb(var(--line) / <alpha-value>)',
-        ink: 'rgb(var(--ink) / <alpha-value>)',
-        muted: 'rgb(var(--muted) / <alpha-value>)',
-        faint: 'rgb(var(--faint) / <alpha-value>)',
-        accent: 'rgb(var(--accent) / <alpha-value>)',
-        'accent-soft': 'rgb(var(--accent-soft) / <alpha-value>)',
+        cream: '#F5EFE6',
+        paper: '#FBF8F3',
+        ink: '#121212',
+        muted: '#55524D',
+        faint: '#8C877F',
+        line: '#E3DCD0',
+        sky: '#3B82F6',
+        'sky-soft': '#D6E6FF',
+        pink: '#F7A8C8',
+        tang: '#FDA45C',
+        lime: '#C8F07A',
+        cornflower: '#9CC3FA',
       },
       fontFamily: {
-        // Ultra-condensed grotesque for the oversized editorial headline.
         display: ['Anton', 'Impact', 'ui-sans-serif', 'sans-serif'],
-        // Didone-ish serif for names and section headings.
-        serif: ['"Playfair Display"', 'Georgia', 'ui-serif', 'serif'],
+        script: ['"Great Vibes"', 'cursive'],
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
-      maxWidth: {
-        prose: '62ch',
-        shell: '1280px',
-      },
-      letterSpacing: {
-        label: '0.2em',
-        wider2: '0.14em',
+      maxWidth: { shell: '1240px', prose: '62ch' },
+      boxShadow: {
+        card: '0 1px 0 rgba(18,18,18,0.06), 0 18px 40px -24px rgba(18,18,18,0.35)',
+        pop: '0 14px 30px -12px rgba(18,18,18,0.35)',
       },
       keyframes: {
-        'spin-slow': {
-          from: { transform: 'rotate(0deg)' },
-          to: { transform: 'rotate(360deg)' },
-        },
+        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
       },
-      animation: {
-        'spin-slow': 'spin-slow 26s linear infinite',
-      },
+      animation: { float: 'float 5s ease-in-out infinite' },
     },
   },
   plugins: [],

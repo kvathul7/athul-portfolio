@@ -1,21 +1,14 @@
-import { ArrowUp, Asterisk } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 import { profile } from '../data/content'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="shell flex flex-col gap-5 py-9 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-center gap-3 label">
-          <Asterisk size={12} aria-hidden="true" className="text-accent" />© 2026 {profile.name}
-        </p>
-        <p className="label">Built with React, Vite &amp; Tailwind CSS</p>
-        <a href="#top" className="group link-arrow">
-          Back to top
-          <ArrowUp
-            size={13}
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:-translate-y-1"
-          />
+    <footer className="bg-ink text-cream/60">
+      <div className="shell flex flex-col gap-4 border-t border-cream/10 py-8 text-[12px] font-semibold uppercase tracking-[0.12em] sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 {profile.name}</p>
+        <p>Java Full Stack · AI Content</p>
+        <a href="#top" className="inline-flex items-center gap-2 transition hover:text-sky-soft">
+          Back to top <ArrowUp size={13} aria-hidden="true" />
         </a>
       </div>
     </footer>

@@ -41,10 +41,10 @@ export const profile = {
 }
 
 export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'About', href: '#about' },
+  { label: 'My Work', href: '#work' },
+  { label: 'Case Study', href: '#case-study' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Toolkit', href: '#toolkit' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -329,3 +329,119 @@ export const editorial = {
   pullQuote:
     'I build the parts of an application most people never see — the API layer, the schema underneath it, and the access rules that decide who is allowed to touch what.',
 }
+
+// ---------------------------------------------------------------------------
+// Layout data for the redesigned page. Every line restates facts above.
+// ---------------------------------------------------------------------------
+
+// Coloured folder tags floating around the hero portrait — each one jumps to a section.
+export const folders = [
+  { label: 'projects_01', href: '#case-study', color: 'pink', pos: 'left-0 top-[2%] sm:left-[-6%]' },
+  { label: 'experience_02', href: '#experience', color: 'tang', pos: 'right-0 top-[-3%] sm:right-[-8%]' },
+  { label: 'ai_videos_03', href: '#ai-video', color: 'cornflower', pos: 'left-0 top-[48%] sm:left-[-12%]' },
+  { label: 'toolkit_04', href: '#toolkit', color: 'lime', pos: 'right-0 top-[56%] sm:right-[-10%]' },
+]
+
+export const intro = {
+  greeting: 'Hi, I\u2019m Athul!',
+  lead: 'Java full stack developer',
+  leadRest:
+    'who builds secure web, desktop and Android systems with Java, Spring Boot, React, Node.js and MySQL.',
+  second:
+    'I also create AI video content — scripts, generated visuals, AI voice-overs and the final edit — mostly in Malayalam and English.',
+  logos: [
+    { src: '/logos/orggu.png', alt: 'ORGGU' },
+    { src: '/logos/pentagon-space.png', alt: 'Pentagon Space' },
+    { src: '/logos/axon-hrms.png', alt: 'AXVON HRMS' },
+  ],
+}
+
+export const workIncludes = [
+  {
+    title: 'Full-stack web apps',
+    text: 'Spring Boot REST APIs, JWT and role-based access, MySQL schemas and React frontends — like the 12-module AXVON HRMS.',
+    image: '/work/hrms-dashboard.webp',
+  },
+  {
+    title: 'Desktop software',
+    text: 'Offline Windows apps packaged with Electron and a bundled Java runtime — TorqueBay installs from a single .exe.',
+    image: '/work/tb-dashboard.webp',
+  },
+  {
+    title: 'Android features',
+    text: 'Java / Kotlin features with GPS and Google Maps, FCM push notifications and Razorpay in-app payments.',
+    tile: { kind: 'list', color: 'lime', heading: 'Android', items: ['Google Maps · GPS', 'FCM push', 'Razorpay payments', 'Java / Kotlin'] },
+  },
+  {
+    title: 'API integrations',
+    text: 'Courier, messaging and payment APIs wired into live systems — Delhivery, Ekart, Shadowfax, WhatsApp Business Cloud.',
+    tile: { kind: 'list', color: 'tang', heading: 'Integrations', items: ['Delhivery', 'Ekart', 'Shadowfax', 'WhatsApp Cloud API'] },
+  },
+  {
+    title: 'AI & machine learning',
+    text: 'Spring AI with LLM tool calling and RAG over documents; Random Forest and XGBoost models for intrusion detection.',
+    tile: { kind: 'list', color: 'cornflower', heading: 'AI & ML', items: ['Spring AI', 'RAG + citations', 'LLM tool calling', 'XGBoost'] },
+  },
+  {
+    title: 'AI video creation',
+    text: 'Scripted, AI-generated reels and ads with Google Flow (Veo), Gemini and Stable Diffusion, voiced and edited in code.',
+    image: '/work/lotus-poster.webp',
+    imagePos: 'object-center',
+  },
+]
+
+export const caseStudies = [
+  {
+    id: 'hrms',
+    tag: 'Case Study 01',
+    script: 'Full Stack',
+    title: 'AXVON HRMS',
+    subtitle: 'HR Management Platform',
+    meta: 'Java 17 · Spring Boot · React · Jun – Aug 2026',
+    gallery: [
+      '/work/hrms-dashboard.webp',
+      '/work/hrms-employees.webp',
+      '/work/hrms-attendance.webp',
+      '/work/hrms-payroll.webp',
+    ],
+    challenge:
+      'Run the whole employee lifecycle — attendance, leave, payroll, recruitment, performance — while every role sees only what it is allowed to.',
+    approach:
+      'A Spring Boot REST API with JWT and method-level authorisation over a normalized MySQL schema, a role-aware React UI, and a Spring AI assistant that answers policy questions from PDFs with citations.',
+    steps: ['Model', 'Secure', 'Build', 'Test'],
+    results: [
+      { value: '101', label: 'REST endpoints' },
+      { value: '69', label: 'Automated tests' },
+      { value: '12', label: 'Modules' },
+    ],
+    repo: 'https://github.com/kvathul7/hrms',
+  },
+  {
+    id: 'torquebay',
+    tag: 'Case Study 02',
+    script: 'Desktop',
+    title: 'TorqueBay',
+    subtitle: 'Workshop Management · Windows',
+    meta: 'Java 21 · Spring Boot 3.5 · React · Electron · Nov 2026',
+    gallery: ['/work/tb-dashboard.webp', '/work/tb-modules.webp'],
+    challenge:
+      'A vehicle modification and service workshop needs bookings, job cards, billing, stock and staff in one place — on one PC, fully offline, installable by a non-technical owner.',
+    approach:
+      'Electron launches a bundled Java runtime running Spring Boot on a free loopback port; the React UI is served from the same origin. Data lives in %APPDATA%, so updates never touch it.',
+    steps: ['Book', 'Job card', 'Invoice', 'Report'],
+    results: [
+      { value: '254', label: 'Automated checks' },
+      { value: '17', label: 'Modules' },
+      { value: '3', label: 'User roles' },
+    ],
+    repo: 'https://github.com/kvathul7/TorqueBay',
+  },
+]
+
+// Real measured figures, shown as panels in the Experience section.
+export const impact = [
+  { head: 'Courier APIs', value: '3', note: 'Delhivery, Ekart and Shadowfax integrated into a live ETA service' },
+  { head: 'API responses checked', value: '270+', note: 'Asserted by test scripts across 30 pincodes' },
+  { head: 'App downloads', value: '5K+', note: 'Android app I built features for at ORGGU' },
+  { head: 'Tests written', value: '69 + 254', note: 'AXVON HRMS tests and TorqueBay automated checks' },
+]

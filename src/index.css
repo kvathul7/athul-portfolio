@@ -3,141 +3,25 @@
 @tailwind utilities;
 
 @layer base {
-  /* Porcelain / ink / deep teal. Accent contrast checked against both grounds:
-     #0E7C6B on porcelain = 4.74:1, on white = 5.11:1, and the dark-theme teal
-     on #0E1114 = 7.1:1 — all clear of WCAG AA for body text. */
-  :root {
-    --bg: 247 247 245;
-    --surface: 255 255 255;
-    --elevated: 240 241 239;
-    --line: 226 227 224;
-    --ink: 20 23 26;
-    --muted: 90 97 105;
-    --faint: 138 145 152;
-    --accent: 14 124 107;
-    --accent-soft: 214 236 231;
-  }
-
-  .dark {
-    --bg: 14 17 20;
-    --surface: 20 24 28;
-    --elevated: 27 32 37;
-    --line: 42 49 56;
-    --ink: 238 240 241;
-    --muted: 154 163 172;
-    --faint: 110 119 128;
-    --accent: 45 178 155;
-    --accent-soft: 16 45 42;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
-  }
-
-  body {
-    @apply bg-bg text-ink font-sans antialiased;
-    /* Nothing should ever scroll sideways. */
-    overflow-x: hidden;
-  }
-
-  ::selection {
-    @apply bg-accent/25;
-  }
-
-  :focus-visible {
-    @apply outline-none ring-1 ring-accent ring-offset-4;
-    --tw-ring-offset-color: rgb(var(--bg));
-  }
-
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-cream font-sans text-ink antialiased; overflow-x: hidden; }
+  ::selection { @apply bg-sky-soft; }
+  :focus-visible { @apply outline-none ring-2 ring-sky ring-offset-2 ring-offset-cream; }
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 }
 
 @layer components {
-  .shell {
-    @apply mx-auto w-full max-w-shell px-6 sm:px-10 lg:px-14;
-  }
-
-  /* Small tracked uppercase metadata — used everywhere as the connective tissue. */
-  .label {
-    @apply font-sans text-[10px] font-medium uppercase tracking-label text-faint sm:text-[11px];
-  }
-
-  .label-ink {
-    @apply label !text-ink;
-  }
-
-  .label-accent {
-    @apply label !text-accent;
-  }
-
-  /* Section headings: line one in ink, line two in terracotta serif. */
-  .heading {
-    @apply font-serif text-[2rem] font-normal leading-[1.05] tracking-tight sm:text-[2.75rem] lg:text-[3.25rem];
-  }
-
-  .heading-accent {
-    @apply heading text-accent;
-  }
-
-  .rule {
-    @apply h-px w-full bg-line;
-  }
-
-  /* Text link with a rule that draws in on hover. */
-  .link-arrow {
-    @apply inline-flex items-center gap-2.5 label-ink transition-colors duration-300 hover:!text-accent;
-  }
-
-  .btn-solid {
-    @apply inline-flex items-center justify-center gap-3 rounded-none bg-accent px-7 py-4 label !text-[11px] !tracking-wider2 !text-white transition duration-300 hover:bg-ink;
-  }
-
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-3 rounded-none border border-line bg-transparent px-7 py-4 label !text-[11px] !tracking-wider2 !text-ink transition duration-300 hover:border-accent hover:!text-accent;
-  }
-
-  .icon-btn {
-    @apply inline-flex h-10 w-10 items-center justify-center rounded-none border border-line text-muted transition duration-300 hover:border-accent hover:text-accent;
-  }
-
-  /* Tech tags — hairline outline, no fill, no radius. */
-  .tag {
-    @apply inline-flex items-center border border-line px-2.5 py-1 font-mono text-[10.5px] leading-[1.6] tracking-tight text-muted transition-colors duration-300 sm:text-[11px];
-  }
-
-  .tag-accent {
-    @apply inline-flex items-center border border-accent/45 px-2.5 py-1 font-mono text-[10.5px] tracking-tight text-accent sm:text-[11px];
-  }
-
-  /* Editorial numeral: 01, 02 — oversized, terracotta, serif. */
-  .numeral {
-    @apply font-serif text-3xl font-normal leading-none text-accent sm:text-4xl;
-  }
-}
-
-@layer utilities {
-  /* Vertical rail labels running up the outer margins of the hero. */
-  .vertical-rl {
-    writing-mode: vertical-rl;
-  }
-
-  .rotate-180-safe {
-    transform: rotate(180deg);
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
+  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12; }
+  /* The big condensed headline with a script word laid over it. */
+  .display { @apply font-display uppercase leading-[0.9] tracking-[0.005em] text-ink; }
+  .script { @apply font-script font-normal normal-case leading-none text-ink; }
+  .pill { @apply inline-flex items-center rounded-full border border-ink/80 bg-sky-soft px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]; }
+  .chip { @apply inline-flex items-center rounded-md border border-ink/15 bg-paper px-2.5 py-1 text-[12px] font-medium text-ink/85; }
+  .card { @apply rounded-xl border border-ink/10 bg-paper shadow-card; }
+  .panel-head { @apply rounded-t-lg bg-ink px-4 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-white; }
+  .btn-select { @apply relative inline-flex items-center justify-center border-2 border-sky bg-sky-soft px-8 py-3 font-display text-lg uppercase tracking-[0.04em] text-ink transition hover:bg-sky hover:text-white; }
+  .lede { @apply text-[15px] leading-relaxed text-muted; }
 }
