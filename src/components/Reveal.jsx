@@ -33,21 +33,23 @@ export function MaskReveal({ children, delay = 0, className = '', immediate = fa
   // Must stay a block: these stack as separate lines of a heading.
   if (reduced) return <span className={`block ${className}`}>{children}</span>
 
-  const play = immediate
-    ? { animate: { y: 0 } }
-    : { whileInView: { y: 0 }, viewport: { once: true, margin: '-60px' } }
+  // The observer must watch the outer (visible) wrapper: the inner line starts
+  // fully clipped by overflow-hidden, so watching it never fires and the
+  // heading stayed hidden forever.
+  const outer = immediate
+    ? { initial: 'hidden', animate: 'show' }
+    : { initial: 'hidden', whileInView: 'show', viewport: { once: true, margin: '-60px' } }
 
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <motion.span className={`block overflow-hidden ${className}`} {...outer}>
       <motion.span
         className="block"
-        initial={{ y: '110%' }}
-        {...play}
+        variants={{ hidden: { y: '110%' }, show: { y: 0 } }}
         transition={{ duration: 0.9, delay, ease: EASE }}
       >
         {children}
       </motion.span>
-    </span>
+    </motion.span>
   )
 }
 

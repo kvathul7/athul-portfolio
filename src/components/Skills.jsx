@@ -8,7 +8,7 @@ export default function Skills() {
       id="skills"
       titleTop="Skills &"
       titleBottom="Expertise"
-      lede="Grouped by where they sit in the stack, not ranked by a made-up percentage."
+      lede="Engineering stack and creative toolkit, grouped by where they sit — not ranked by a made-up percentage."
     >
       <div className="grid grid-cols-1 gap-y-14 lg:grid-cols-12 lg:gap-x-14">
         {/* Pull quote */}

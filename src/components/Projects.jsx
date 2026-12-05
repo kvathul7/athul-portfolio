@@ -125,6 +125,25 @@ function ProjectRow({ p, index, flip }) {
         className={`lg:col-span-7 ${flip ? 'lg:order-2 lg:col-start-6' : ''}`}
       >
         <Cover p={p} meta={meta} dark={p.featured} />
+        {p.image && (
+          <figure className="relative mt-6 border border-line bg-surface p-1.5 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-translate-y-1">
+            <div className="flex items-center gap-1.5 border-b border-line px-2.5 py-2" aria-hidden="true">
+              <span className="h-2 w-2 rounded-full bg-line" />
+              <span className="h-2 w-2 rounded-full bg-line" />
+              <span className="h-2 w-2 rounded-full bg-line" />
+              <span className="ml-3 font-mono text-[10px] text-faint">{p.short} — {p.imageLabel ?? 'live UI'}</span>
+            </div>
+            <img
+              src={p.image}
+              alt={p.imageAlt ?? `${p.name} screenshot`}
+              loading="lazy"
+              decoding="async"
+              width={p.imageW ?? 1400}
+              height={p.imageH ?? 919}
+              className="block w-full"
+            />
+          </figure>
+        )}
       </Reveal>
 
       {/* Detail */}
@@ -220,7 +239,7 @@ export default function Projects() {
       id="projects"
       titleTop="Selected"
       titleBottom="Projects"
-      lede="Both projects were taken from requirements through to a working, deployed application."
+      lede="Each project was taken from requirements through to a working, shipped application."
       action={
         <a href={profile.github} target="_blank" rel="noreferrer" className="group link-arrow">
           All repositories
@@ -250,7 +269,7 @@ export default function Projects() {
                 More on GitHub
               </span>
               <span className="mt-2 block max-w-prose text-sm text-muted">
-                Source for both projects, plus practice work from my full-stack training.
+                Source for these projects, plus practice work from my full-stack training.
               </span>
             </span>
             <span className="flex items-center gap-3 label-ink transition-colors duration-300 group-hover:!text-accent">

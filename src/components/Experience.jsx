@@ -10,7 +10,7 @@ export default function Experience() {
       id="work"
       titleTop="Where I've"
       titleBottom="Been Building"
-      lede="An ongoing software development internship, and the six-month Java full-stack program behind it."
+      lede="A software developer internship shipping to a live grocery platform, and the six-month Java full-stack program behind it."
     >
       <div className="border-t border-line">
         {experience.map((job, i) => (
