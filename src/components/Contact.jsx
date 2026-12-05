@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Phone } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react'
 import Section from './Section'
 import Reveal from './Reveal'
 import { profile } from '../data/content'
@@ -88,7 +88,7 @@ export default function Contact() {
       id="contact"
       titleTop="Let's"
       titleBottom="Talk"
-      lede="I'm open to Java, backend, frontend and full-stack developer roles. The quickest way to reach me is email."
+      lede="I'm open to Java, backend, frontend and full-stack developer roles, and AI content work. The quickest way to reach me is email."
     >
       <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-14">
         {/* Oversized call to action, echoing the hero's wordmark. */}
@@ -141,6 +141,14 @@ export default function Contact() {
               href={profile.linkedin}
               external
               delay={0.18}
+            />
+            <ContactRow
+              icon={Instagram}
+              label="Instagram — AI video work"
+              value={`@${profile.instagramHandle}`}
+              href={profile.instagram}
+              external
+              delay={0.24}
             />
           </div>
         </div>

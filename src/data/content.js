@@ -12,10 +12,12 @@ export const profile = {
   githubHandle: 'kvathul7',
   linkedin: 'https://linkedin.com/in/athul-kv-16a3ab256',
   linkedinHandle: 'athul-kv-16a3ab256',
+  instagram: 'https://www.instagram.com/pawsnicker/',
+  instagramHandle: 'pawsnicker',
   resume: '/Athul_KV_Resume.pdf',
   // Flip showPhoto to true to swap the hero monogram for the portrait.
   // The processed cut-out is already in public/photo/ and ready to use.
-  showPhoto: false,
+  showPhoto: true,
   photo: '/photo/athul.webp',
   // Roles Athul is open to — shown as an "Open to" band under the hero.
   roles: [
@@ -258,6 +260,14 @@ export const skills = [
     items: ['Git', 'GitHub', 'Bitbucket', 'Docker', 'GitHub Actions', 'JUnit 5', 'Mockito', 'Jest', 'Postman', 'Android Studio'],
   },
 ]
+
+// One short, small, muted preview of an AI video — the full reels live on Instagram.
+export const aiShowcase = {
+  title: 'The Lotus Promise',
+  caption: 'Malayalam fantasy short · AI-generated with Google Flow (Veo)',
+  video: '/work/lotus-clip.mp4',
+  poster: '/work/lotus-poster.webp',
+}
 
 export const education = [
   {
