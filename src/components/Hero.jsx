@@ -100,15 +100,19 @@ export default function Hero() {
         {/* Right: portrait on a blue panel with folders around it */}
         <motion.div {...fade(0.15)} className="relative mx-auto w-full max-w-[400px] lg:col-span-5">
           <div className="relative px-10 sm:px-12">
-            <div className="relative aspect-square">
+            <div className="relative aspect-[9/10]">
               <img
                 src={profile.photo}
                 alt={profile.name}
                 width="900"
-                height="892"
+                height="987"
                 fetchPriority="high"
                 decoding="async"
-                className="absolute inset-x-0 bottom-0 h-[92%] w-full object-contain object-bottom drop-shadow-[0_14px_22px_rgba(18,18,18,0.18)]"
+                className="absolute inset-x-0 bottom-0 h-[96%] w-full object-contain object-bottom"
+                style={{
+                  WebkitMaskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)',
+                  maskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)',
+                }}
               />
             </div>
             {folders.map((f, i) => (

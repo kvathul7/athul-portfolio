@@ -18,7 +18,7 @@ export const profile = {
   // Flip showPhoto to true to swap the hero monogram for the portrait.
   // The processed cut-out is already in public/photo/ and ready to use.
   showPhoto: true,
-  photo: '/photo/athul-suit.webp',
+  photo: '/photo/athul-dev.webp',
   // Roles Athul is open to — shown as an "Open to" band under the hero.
   roles: [
     'Java Developer',
